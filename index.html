@@ -592,6 +592,10 @@
         html.hero-lock, html.hero-lock body { overflow: hidden; }
         /* mentre c'è la foto a tutto schermo: tutto attorno nero (anche le zone delle barre del browser su smartphone) */
         html.hero-dark, html.hero-dark body { background-color: #000; }
+        /* Safari iPhone: le barre sono trasparenti e lasciano vedere cosa c'è sotto la foto.
+           Finché la foto è a tutto schermo il sito resta invisibile, così dietro c'è solo nero
+           (non cambia l'impaginazione: il riquadro di arrivo della foto resta misurabile). */
+        html.hero-dark .container { visibility: hidden; }
         html, body { transition: background-color 0.5s ease; }
         /* due foto sovrapposte: quella d'apertura (hero_intro.jpg) e quella del riquadro (hero.jpg);
            mentre la foto si rimpicciolisce, la prima sfuma nella seconda */
