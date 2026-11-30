@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" id="themeColor" content="#000000">
     <title>Rocco Pagliarulo - Portfolio</title>
 
     <script>
@@ -12,8 +13,13 @@
             var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var seen = false;
             try { seen = sessionStorage.getItem('rp_intro_seen') === '1'; } catch (e) {}
-            if (seen || reduce) root.classList.add('no-intro', 'no-hero-fly');
-            else root.classList.add('intro-lock', 'hero-lock');
+            if (seen || reduce) {
+                root.classList.add('no-intro', 'no-hero-fly');
+                var tc = document.getElementById('themeColor');
+                if (tc) tc.setAttribute('content', '#F2F0E9');
+            } else {
+                root.classList.add('intro-lock', 'hero-lock', 'hero-dark');
+            }
         })();
     </script>
 
@@ -24,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500;1,700&display=swap" rel="stylesheet">
 
     <!-- Switzer (Indian Type Foundry, gratuito via Fontshare): versi della card Promotion -->
-    <link href="https://api.fontshare.com/v2/css?f[]=switzer@500&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@500,800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -584,6 +590,9 @@
         }
         .hero-fly.shrinking .hero-fly-hint { opacity: 0; transition: opacity 0.2s ease; }
         html.hero-lock, html.hero-lock body { overflow: hidden; }
+        /* mentre c'è la foto a tutto schermo: tutto attorno nero (anche le zone delle barre del browser su smartphone) */
+        html.hero-dark, html.hero-dark body { background-color: #000; }
+        html, body { transition: background-color 0.5s ease; }
         /* due foto sovrapposte: quella d'apertura (hero_intro.jpg) e quella del riquadro (hero.jpg);
            mentre la foto si rimpicciolisce, la prima sfuma nella seconda */
         .hero-fly img {
@@ -609,41 +618,29 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 10px;
             padding: 8px 16px; /* area di click più comoda */
             cursor: pointer;
-            font-family: var(--font-title);
-            font-size: 1.7rem;
-            letter-spacing: 3px;
+            font-family: 'Switzer', 'Helvetica Neue', Arial, sans-serif; /* stesso font dei versi del box Comunicazione */
+            font-weight: 800; /* bold */
+            letter-spacing: 0.02em;
             text-transform: uppercase;
             white-space: nowrap;
             color: var(--white); /* stesso bianco della scritta dell'intro */
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-            /* neon delicato: si accende e si affievolisce piano, con un leggero sfarfallio */
-            animation: playNeon 3s ease-in-out infinite;
         }
+        .hint-label { font-size: 2.6rem; line-height: 1; } /* solo PLAY più grande */
         .hint-arrow {
-            width: 1.5em;
-            height: 2em;
+            width: 30px;   /* freccia: dimensione invariata */
+            height: 42px;
             display: block;
-            animation: playNeonArrow 3s ease-in-out infinite;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
         }
-        @keyframes playNeon {
-            0%, 100% { opacity: 0.55; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55); }
-            40%      { opacity: 1;    text-shadow: 0 0 6px rgba(255,255,255,0.9), 0 0 18px rgba(255,255,255,0.6), 0 0 36px rgba(255,255,255,0.35); }
-            43%      { opacity: 0.8;  text-shadow: 0 0 4px rgba(255,255,255,0.6), 0 0 12px rgba(255,255,255,0.35); }
-            46%, 70% { opacity: 1;    text-shadow: 0 0 6px rgba(255,255,255,0.9), 0 0 18px rgba(255,255,255,0.6), 0 0 36px rgba(255,255,255,0.35); }
-        }
-        @keyframes playNeonArrow {
-            0%, 100% { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5)); }
-            40%, 70% { filter: drop-shadow(0 0 5px rgba(255,255,255,0.85)) drop-shadow(0 0 14px rgba(255,255,255,0.45)); }
-            43%      { filter: drop-shadow(0 0 3px rgba(255,255,255,0.5)); }
-        }
-        @media (min-width: 900px) { .hero-fly-hint { font-size: 2.1rem; } }
+        @media (min-width: 900px) { .hint-label { font-size: 3.4rem; } .hint-arrow { width: 37px; height: 52px; } }
         html.no-hero-fly .hero-fly { display: none; }
 
         @media (prefers-reduced-motion: reduce) {
-            .btn-talk:hover .btn-talk-label::after, .hero-fly-hint, .hint-arrow { animation: none; }
+            .btn-talk:hover .btn-talk-label::after { animation: none; }
         }
 
         /* --- MOSAICO LAST UPDATES --- */
@@ -1210,8 +1207,8 @@
     <!-- HERO A TUTTO SCHERMO (si rimpicciolisce allo scroll fino al riquadro .hero-container) -->
     <div class="hero-fly" id="heroFly" aria-hidden="true">
         <img class="hero-fly-start" src="images/hero_intro.jpg" alt="">
-        <img class="hero-fly-end" src="images/hero.jpg" alt="">
-        <span class="hero-fly-hint" role="button" aria-label="Play">Play<svg class="hint-arrow" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2v26M3 19l9 9 9-9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></span>
+        <img class="hero-fly-end" src="images/hero_1.jpg" alt="">
+        <span class="hero-fly-hint" role="button" aria-label="Play"><span class="hint-label">Play</span><svg class="hint-arrow" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2V54M4 38L20 54L36 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter"/></svg></span>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
@@ -1260,7 +1257,7 @@
         </div>
 
         <div class="hero-container">
-            <img src="images/hero.jpg" alt="Abstract Texture">
+            <img src="images/hero_1.jpg" alt="Abstract Texture">
         </div>
 
         <section id="projects">
@@ -1299,12 +1296,12 @@
                         <a href="https://www.instagram.com/martelive__/">
                             <!-- Desktop e smartphone: slideshow di 3 ritagli (logo, line-up sinistra, line-up destra) -->
                             <div class="project-slideshow" id="biennaleSlideshow">
-                                <img src="images/biennale_martelive_2026_1.webp" alt="Biennale MArteLive 2026, dall'1 all'11 ottobre" class="active" loading="lazy">
-                                <img src="images/biennale_martelive_2026_2.webp" alt="Biennale MArteLive 2026, line-up (1)" loading="lazy">
-                                <img src="images/biennale_martelive_2026_3.webp" alt="Biennale MArteLive 2026, line-up (2)" loading="lazy">
+                                <img src="images/biennale_martelive_2026_1_1.webp" alt="Biennale MArteLive 2026, dall'1 all'11 ottobre" class="active" loading="lazy">
+                                <img src="images/biennale_martelive_2026_2_1.webp" alt="Biennale MArteLive 2026, line-up (1)" loading="lazy">
+                                <img src="images/biennale_martelive_2026_3_1.webp" alt="Biennale MArteLive 2026, line-up (2)" loading="lazy">
                             </div>
                             <!-- Tablet (500-899px): banner intero -->
-                            <img class="project-banner" src="images/biennale_martelive_2026_banner.webp" alt="Biennale MArteLive 2026, dall'1 all'11 ottobre, Roma e Lazio" loading="lazy">
+                            <img class="project-banner" src="images/biennale_martelive_2026_banner_1.webp" alt="Biennale MArteLive 2026, dall'1 all'11 ottobre, Roma e Lazio" loading="lazy">
                         </a>
                     </div>
                     <div class="project-content">
@@ -2063,6 +2060,17 @@
             function shrink() {
                 if (!ready || started) return;
                 started = true;
+                // 1) PLAY e freccia spariscono subito; la pagina attorno torna beige
+                var hint = fly.querySelector('.hero-fly-hint');
+                if (hint) hint.style.display = 'none';
+                root.classList.remove('hero-dark');
+                var tc = document.getElementById('themeColor');
+                if (tc) tc.setAttribute('content', '#F2F0E9');
+                // 2) dopo un attimo parte il rimpicciolimento
+                setTimeout(animateShrink, 150);
+            }
+
+            function animateShrink() {
                 window.scrollTo(0, 0);
                 // punto di partenza esplicito (a tutto schermo), poi transizione verso il riquadro
                 fly.style.left = '0px';
