@@ -584,7 +584,11 @@
         }
         .hero-fly.shrinking .hero-fly-hint { opacity: 0; transition: opacity 0.2s ease; }
         html.hero-lock, html.hero-lock body { overflow: hidden; }
+        /* due foto sovrapposte: quella d'apertura (hero_intro.jpg) e quella del riquadro (hero.jpg);
+           mentre la foto si rimpicciolisce, la prima sfuma nella seconda */
         .hero-fly img {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -592,30 +596,54 @@
             display: block;
             filter: contrast(1.1);
         }
+        .hero-fly .hero-fly-end { opacity: 0; transition: opacity 0.9s cubic-bezier(0.76, 0, 0.24, 1); }
+        .hero-fly.shrinking .hero-fly-end { opacity: 1; }
+
+        /* PLAY: solo scritta lampeggiante (verde neon / bianco) con freccia grande sotto; anche cliccabile */
         .hero-fly-hint {
             position: absolute;
+            z-index: 2;
             left: 50%;
-            bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(28px + env(safe-area-inset-bottom, 0px));
             transform: translateX(-50%);
-            background-color: var(--black);
-            color: var(--white);
-            padding: 10px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px; /* area di click più comoda */
+            cursor: pointer;
             font-family: var(--font-title);
-            font-size: 1rem;
-            letter-spacing: 2px;
+            font-size: 1.7rem;
+            letter-spacing: 3px;
             text-transform: uppercase;
             white-space: nowrap;
-            /* luce intermittente: si accende di verde neon e si spegne, così si nota subito */
-            animation: playBlink 1.1s steps(1, end) infinite;
+            color: var(--white); /* stesso bianco della scritta dell'intro */
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+            /* neon delicato: si accende e si affievolisce piano, con un leggero sfarfallio */
+            animation: playNeon 3s ease-in-out infinite;
         }
-        @keyframes playBlink {
-            0%   { background-color: var(--acid-green); color: var(--black); box-shadow: 0 0 18px var(--acid-green), 0 0 40px rgba(57, 255, 20, 0.55); }
-            50%  { background-color: var(--black); color: var(--white); box-shadow: none; }
+        .hint-arrow {
+            width: 1.5em;
+            height: 2em;
+            display: block;
+            animation: playNeonArrow 3s ease-in-out infinite;
         }
+        @keyframes playNeon {
+            0%, 100% { opacity: 0.55; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55); }
+            40%      { opacity: 1;    text-shadow: 0 0 6px rgba(255,255,255,0.9), 0 0 18px rgba(255,255,255,0.6), 0 0 36px rgba(255,255,255,0.35); }
+            43%      { opacity: 0.8;  text-shadow: 0 0 4px rgba(255,255,255,0.6), 0 0 12px rgba(255,255,255,0.35); }
+            46%, 70% { opacity: 1;    text-shadow: 0 0 6px rgba(255,255,255,0.9), 0 0 18px rgba(255,255,255,0.6), 0 0 36px rgba(255,255,255,0.35); }
+        }
+        @keyframes playNeonArrow {
+            0%, 100% { filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5)); }
+            40%, 70% { filter: drop-shadow(0 0 5px rgba(255,255,255,0.85)) drop-shadow(0 0 14px rgba(255,255,255,0.45)); }
+            43%      { filter: drop-shadow(0 0 3px rgba(255,255,255,0.5)); }
+        }
+        @media (min-width: 900px) { .hero-fly-hint { font-size: 2.1rem; } }
         html.no-hero-fly .hero-fly { display: none; }
 
         @media (prefers-reduced-motion: reduce) {
-            .btn-talk:hover .btn-talk-label::after, .hero-fly-hint { animation: none; }
+            .btn-talk:hover .btn-talk-label::after, .hero-fly-hint, .hint-arrow { animation: none; }
         }
 
         /* --- MOSAICO LAST UPDATES --- */
@@ -1181,8 +1209,9 @@
 
     <!-- HERO A TUTTO SCHERMO (si rimpicciolisce allo scroll fino al riquadro .hero-container) -->
     <div class="hero-fly" id="heroFly" aria-hidden="true">
-        <img src="images/hero.jpg" alt="">
-        <span class="hero-fly-hint">Play &darr;</span>
+        <img class="hero-fly-start" src="images/hero_intro.jpg" alt="">
+        <img class="hero-fly-end" src="images/hero.jpg" alt="">
+        <span class="hero-fly-hint" role="button" aria-label="Play">Play<svg class="hint-arrow" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2v26M3 19l9 9 9-9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></span>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
@@ -2075,6 +2104,8 @@
             window.addEventListener('touchstart', onTouchStart, { passive: true });
             window.addEventListener('touchmove', onTouchMove, { passive: true });
             fly.addEventListener('click', shrink);
+            var hintBtn = fly.querySelector('.hero-fly-hint');
+            if (hintBtn) hintBtn.addEventListener('click', function (e) { e.stopPropagation(); shrink(); }); // PLAY e freccia
             window.addEventListener('rp:introend', function () { ready = true; });
         })();
 
