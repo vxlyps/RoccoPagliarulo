@@ -633,14 +633,13 @@
             color: var(--white); /* stesso bianco della scritta dell'intro */
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
         }
-        .hint-label { font-size: 2.6rem; line-height: 1; } /* solo PLAY più grande */
         .hint-arrow {
             width: 30px;   /* freccia: dimensione invariata */
             height: 42px;
             display: block;
             filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
         }
-        @media (min-width: 900px) { .hint-label { font-size: 3.4rem; } .hint-arrow { width: 37px; height: 52px; } }
+        @media (min-width: 900px) { .hint-arrow { width: 37px; height: 52px; } }
         html.no-hero-fly .hero-fly { display: none; }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1212,7 +1211,7 @@
     <div class="hero-fly" id="heroFly" aria-hidden="true">
         <img class="hero-fly-start" src="images/hero_intro.jpg" alt="">
         <img class="hero-fly-end" src="images/hero_1.jpg" alt="">
-        <span class="hero-fly-hint" role="button" aria-label="Play"><span class="hint-label">Play</span><svg class="hint-arrow" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2V54M4 38L20 54L36 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter"/></svg></span>
+        <span class="hero-fly-hint" role="button" aria-label="Play"><svg class="hint-arrow" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2V54M4 38L20 54L36 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="miter"/></svg></span>
     </div>
 
     <div class="mobile-menu" id="mobileMenu">
@@ -1311,10 +1310,9 @@
                     <div class="project-content">
                         <div>
                             <div class="project-title">ASSISTANT FESTIVAL MANAGER</div>
-                            <div class="project-subtitle">Biennale MArteLive 2026 &middot; per MArteLive dal 2025</div>
+                            <div class="project-subtitle">Biennale MArteLive</div>
                             <p class="project-desc">
-                                Assistenza alla direzione generale della Biennale MArteLive 2026 e dei suoi <a href="https://biennalemartelive.it/progetti-speciali/" target="_blank" rel="noopener" class="desc-link">progetti speciali</a> (Roma e Lazio, 1&ndash;11 ottobre): comunicazione e promozione degli eventi, strategia, gestione artisti, selezione del personale e coordinamento dei gruppi di lavoro.<br>
-                                In collaborazione con MArteLive da ottobre 2025, a partire dalla consulenza e dalla promozione di Uragano Revue.
+                                Assistenza alla direzione generale della Biennale MArteLive 2026 e dei suoi <a href="https://biennalemartelive.it/progetti-speciali/" target="_blank" rel="noopener" class="desc-link">progetti speciali</a>: strategia, comunicazione e promozione degli eventi, gestione artisti, selezione del personale e coordinamento dei gruppi di lavoro.
                             </p>
                         </div>
                         <div style="display: flex; gap: 15px; flex-wrap: wrap;">
@@ -1346,9 +1344,9 @@
                     <div class="project-content">
                         <div>
                             <div class="project-title">TALENT MANAGEMENT &amp; BOOKING</div>
-                            <div class="project-subtitle">per registi, videomaker e artisti musicali indipendenti</div>
+                            <div class="project-subtitle">per performer, musicisti, registi e videomaker indipendenti</div>
                             <p class="project-desc">
-                                Supporto la crescita di carriere di registi, videomaker e artisti musicali indipendenti, gestendo rappresentanza, booking, negoziazione contratti e strategie su misura, con un'attenzione costante alla loro piena libertà creativa
+                                Supporto gli artisti con strategie su misura, gestendo rappresentanza, booking e negoziazione contratti; con un'attenzione costante alla loro piena libertà creativa.
                             </p>
                         </div>
                         <div>
@@ -1669,7 +1667,7 @@
             </div>
 
             <div class="about-contact-body">
-                <div class="intro-text" id="aboutContent" style="display: none;">Attivo nel mondo associativo e nella promozione di iniziative ad impatto locale, per studio e vocazione. Progettista e coordinatore di eventi culturali. Come agente e manager supporto registri e videomaker Indipendenti. Alcuni giorni salgo in cattedra come docente di statistica, altri scatto foto, ogni giorno inseguo la musica.</div>
+                <div class="intro-text" id="aboutContent" style="display: none;">Attivo nel mondo associativo e nella promozione di iniziative ad impatto locale, per studio e vocazione. Progettista e coordinatore di eventi culturali. Come agente e manager supporto musicisti, performer, registi e videomaker indipendenti. Alcuni giorni salgo in cattedra come docente di statistica, altri scatto foto, ogni giorno inseguo la musica.</div>
                 <div id="contactContent" style="display: none;">
                     <div class="contact-content-wrapper">
                         <div class="contact-face-wrapper">
